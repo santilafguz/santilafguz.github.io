@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow: hidden;
+    }
+
+    .portfolio-container {
+      height: 100vh;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .project-slide {
+      height: 100vh;
+      width: 100vw;
+      scroll-snap-align: start;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      font-weight: 600;
+    }
+
+    p {
+      font-size: 1.1rem;
+      color: #94a3b8;
+      max-width: 600px;
+      margin-top: 1.25rem;
+    }
+
+    .media-frame {
+      max-width: 85vw;
+      max-height: 65vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      border: 1px solid #334155;
+      object-fit: contain;
+      background: #1e293b;
+    }
+
+    /* Subtle background contrast between slides */
+    .intro { background: #0f172a; }
+    .slide-1 { background: #131c31; }
+    .slide-2 { background: #0f172a; }
+  </style>
+</head>
+<body>
+
+  <main class="portfolio-container">
+    
+    <!-- Intro Slide -->
+    <section class="project-slide intro">
+      <h1>Portfolio</h1>
+      <p>Scroll or swipe down to view projects</p>
+    </section>
+
+    <!-- Project 1: J4 CAD -->
+    <section class="project-slide slide-1">
+      <h2>J4 CAD</h2>
+      <img src="images/j4CAD.gif" alt="J4 CAD" class="media-frame">
+      <p>Add a short description of your J4 CAD model here.</p>
+    </section>
+
+    <!-- Project 2: Kinesin Model -->
+    <section class="project-slide slide-2">
+      <h2>Kinesin Model</h2>
+      <img src="images/kinesin.gif" alt="Kinesin Model" class="media-frame">
+      <p>Add a short description of your Kinesin model here.</p>
+    </section>
+
+  </main>
+
+</body>
+</html>
