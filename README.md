@@ -1,3 +1,5 @@
 # Portfolio
-![J4 CAD](images/j4CAD-ezgif.com-optimize.gif)
+
+![J4 CAD](images/j4CAD.gif)
+
 ![kinesin_model](images/kinesin.gif)
