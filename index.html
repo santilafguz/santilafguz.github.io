@@ -11,24 +11,25 @@
       box-sizing: border-box;
     }
 
-    body {
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden; /* Locks native free-scrolling */
       background-color: #0f172a;
       color: #f8fafc;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      overflow: hidden;
     }
 
-    .portfolio-container {
-      height: 100vh;
-      overflow-y: scroll;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
+    .portfolio-wrapper {
+      height: 100%;
+      width: 100%;
+      /* Controls the slide animation speed and firmness */
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .project-slide {
       height: 100vh;
       width: 100vw;
-      scroll-snap-align: start;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -45,20 +46,21 @@
 
     h2 {
       font-size: 2rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       font-weight: 600;
     }
 
-    p {
+    .description {
       font-size: 1.1rem;
-      color: #94a3b8;
-      max-width: 600px;
-      margin-top: 1.25rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      max-width: 650px;
+      margin-top: 1.5rem;
     }
 
     .media-frame {
       max-width: 85vw;
-      max-height: 65vh;
+      max-height: 60vh;
       border-radius: 12px;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
       border: 1px solid #334155;
@@ -66,7 +68,6 @@
       background: #1e293b;
     }
 
-    /* Subtle background contrast between slides */
     .intro { background: #0f172a; }
     .slide-1 { background: #131c31; }
     .slide-2 { background: #0f172a; }
@@ -74,29 +75,86 @@
 </head>
 <body>
 
-  <main class="portfolio-container">
+  <main class="portfolio-wrapper" id="wrapper">
     
     <!-- Intro Slide -->
     <section class="project-slide intro">
       <h1>Portfolio</h1>
-      <p>Scroll or swipe down to view projects</p>
+      <!-- EDIT INTRO TEXT HERE -->
+      <p class="description">Scroll or swipe down to view projects</p>
     </section>
 
     <!-- Project 1: J4 CAD -->
     <section class="project-slide slide-1">
       <h2>J4 CAD</h2>
       <img src="images/j4CAD.gif" alt="J4 CAD" class="media-frame">
-      <p>Add a short description of your J4 CAD model here.</p>
+      <!-- EDIT J4 CAD DESCRIPTION HERE -->
+      <p class="description">
+        Write your J4 CAD description here. Explain the CAD software used, mechanical design goals, or key engineering constraints.
+      </p>
     </section>
 
     <!-- Project 2: Kinesin Model -->
     <section class="project-slide slide-2">
       <h2>Kinesin Model</h2>
       <img src="images/kinesin.gif" alt="Kinesin Model" class="media-frame">
-      <p>Add a short description of your Kinesin model here.</p>
+      <!-- EDIT KINESIN DESCRIPTION HERE -->
+      <p class="description">
+        Write your Kinesin model description here. Explain the simulation parameters, biological mechanism, or modeling tools used.
+      </p>
     </section>
 
   </main>
+
+  <script>
+    const wrapper = document.getElementById('wrapper');
+    const slides = document.querySelectorAll('.project-slide');
+    let currentSlide = 0;
+    let isLocked = false;
+
+    function goToSlide(index) {
+      if (index < 0 || index >= slides.length || isLocked) return;
+
+      isLocked = true;
+      currentSlide = index;
+      wrapper.style.transform = `translateY(-${currentSlide * 100}vh)`;
+
+      // Keeps scrolling locked until the animation and trackpad momentum settle
+      setTimeout(() => {
+        isLocked = false;
+      }, 900);
+    }
+
+    // Handles mouse wheel & two-finger trackpad swipes
+    window.addEventListener('wheel', (e) => {
+      if (Math.abs(e.deltaY) < 15) return; // Ignores tiny accidental micro-touches
+      if (e.deltaY > 0) {
+        goToSlide(currentSlide + 1);
+      } else {
+        goToSlide(currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // Handles mobile touch swipes
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      const touchEndY = e.changedTouches[0].clientY;
+      const diff = touchStartY - touchEndY;
+      if (Math.abs(diff) > 40) {
+        goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+      }
+    }, { passive: true });
+
+    // Handles Up/Down arrow keys
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowDown' || e.key === 'PageDown') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowUp' || e.key === 'PageUp') goToSlide(currentSlide - 1);
+    });
+  </script>
 
 </body>
 </html>
